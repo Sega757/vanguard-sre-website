@@ -1,0 +1,6 @@
+{
+  "name": "Vanguard SRE",
+  "description": "Fail-closed Autonomous SRE & State Rollback Engine with a Zero-Trust boundary between TypeScript Control Plane and Python Execution Plane.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural blueprint grid for diagram canvases */
+.bg-engineering-grid {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(113, 113, 122, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(113, 113, 122, 0.08) 1px, transparent 1px);
+}
+
+.dark .bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Delicate dot-grid pattern for Hero & key engineering sections */
+.bg-engineering-dots {
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle, rgba(113, 113, 122, 0.18) 1px, transparent 1px);
+}
+
+.dark .bg-engineering-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+}
+
+/* Soft upper radial spotlight to add architectural depth */
+.bg-hero-spotlight {
+  background-image: radial-gradient(
+    ellipse 70% 50% at 50% -10%,
+    rgba(16, 185, 129, 0.08),
+    rgba(59, 130, 246, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.dark .bg-hero-spotlight {
+  background-image: radial-gradient(
+    ellipse 70% 50% at 50% -10%,
+    rgba(16, 185, 129, 0.12),
+    rgba(56, 189, 248, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+/* Animated SVG flow strokes for circuit & verification diagrams */
+@keyframes svg-dash-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svg-dash-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+
+.animate-svg-flow {
+  animation: svg-dash-flow 1.3s linear infinite;
+}
+
+.animate-svg-flow-fast {
+  animation: svg-dash-flow 0.75s linear infinite;
+}
+
+.animate-svg-flow-reverse {
+  animation: svg-dash-flow-reverse 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
